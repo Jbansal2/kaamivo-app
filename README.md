@@ -11,6 +11,7 @@ Talk to them like contacts. Put them in group chats. Approve what matters.
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Electron](https://img.shields.io/badge/Electron-Windows-2B2E3A?logo=electron&logoColor=9FEAF9)
 ![Agents](https://img.shields.io/badge/AI-Claude%20·%20ChatGPT%20·%20Gemini%20·%20Ollama-d97757)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![CI](https://github.com/Jbansal2/kaamivo-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Jbansal2/kaamivo-app/actions/workflows/ci.yml)
 
 <br>
@@ -69,3 +70,7 @@ More detail in [docs/architecture.md](docs/architecture.md).
 ## Contributing
 
 Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Found a security problem? See [SECURITY.md](SECURITY.md).
+
+## License
+
+Kaamivo is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
