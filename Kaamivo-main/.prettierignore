@@ -1,0 +1,7 @@
+node_modules/
+dist/
+output/
+coverage/
+.prerender/
+package-lock.json
+*.tsbuildinfo

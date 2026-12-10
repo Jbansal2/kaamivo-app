@@ -1,0 +1,96 @@
+/* Glowing visor eyes shared by every Kaamivo bot. */
+.bot-eyes .bot-eye-line {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bot-eyes rect,
+.bot-eyes circle,
+.bot-eyes path:not(.bot-eye-line) {
+  stroke: none;
+}
+/* soft halo behind each eye */
+.bot-eyes .bot-eye-glow {
+  opacity: 0.32;
+}
+.bot-eyes .bot-eye-glow > * {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.bot-eyes .bot-eye-glow > .bot-eye-line {
+  stroke-width: 3.4;
+}
+.bot-eye-pop,
+.bot-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* each new expression pops in */
+.bot-eye-pop {
+  animation: bot-eye-in 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.bot-eye-blink {
+  animation: bot-blink 4.6s infinite;
+}
+.bot-mood-love .bot-eye-pop {
+  animation:
+    bot-eye-in 0.32s cubic-bezier(0.3, 1.6, 0.5, 1),
+    bot-beat 0.9s ease-in-out 0.32s infinite;
+}
+.bot-zzz {
+  stroke: none;
+  font:
+    700 3px/1 system-ui,
+    sans-serif;
+  animation: bot-zzz 2s ease-in-out infinite;
+}
+@keyframes bot-eye-in {
+  from {
+    transform: scale(0.55);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes bot-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes bot-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+}
+@keyframes bot-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(1.5px, -2.5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-eye-pop,
+  .bot-eye-blink,
+  .bot-mood-love .bot-eye-pop,
+  .bot-zzz {
+    animation: none;
+  }
+}

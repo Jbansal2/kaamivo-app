@@ -1,0 +1,29 @@
+# dependencies and build output
+node_modules/
+dist/
+out/
+release/
+coverage/
+.prerender/
+*.tsbuildinfo
+*.log
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# private: the website's landing page is not published
+Kaamivo-main/src/landing/
+
+# local only
+_to_delete/
+icon-backup/
+figma-login/
+.claude/settings.local.json
+*.png
+!**/public/**/*.png
+!**/resources/**/*.png
+!**/build/**/*.png
+.claude/
+*.mp4

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 180 48">
+  <rect width="180" height="48" fill="white"/>
+  <g transform="translate(15 10)">
+    <path d="M11 1H27Q29 1 29 3V20Q29 22 27 22H18Q9 22 9 13V3Q9 1 11 1Z" fill="#3066ef"/>
+    <circle cx="6.5" cy="20.5" r="6.5" fill="#3066ef"/>
+    <circle cx="18" cy="17" r="5" fill="white"/>
+    <text x="39" y="22" fill="#15171b" font-family="IBM Plex Sans,Arial,sans-serif" font-size="23" font-weight="550" letter-spacing="-.6">Kaamivo<tspan fill="#326be4">.</tspan></text>
+  </g>
+</svg>

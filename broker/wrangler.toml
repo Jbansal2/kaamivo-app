@@ -1,0 +1,15 @@
+name = "kaamivo-broker"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Create it once with: npx wrangler kv namespace create KAAMIVO_BROKER
+# then paste the id it prints here.
+[[kv_namespaces]]
+binding = "KAAMIVO_BROKER"
+id = "c36e457ab05346e8bb3515cfc3355537"
+
+[vars]
+REGISTRATIONS_PER_HOUR = "20"
+
+# The Composio key is a secret, never in this file:
+#   npx wrangler secret put COMPOSIO_API_KEY

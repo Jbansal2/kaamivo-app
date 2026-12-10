@@ -1,0 +1,10 @@
+node_modules
+out
+release
+coverage
+*.log
+
+# build-time secrets (Google sign-in client)
+.env
+.env.*
+!.env.example

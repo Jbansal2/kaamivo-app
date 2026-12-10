@@ -1,0 +1,166 @@
+/* Main menu with dropdowns (SiteHeader). */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list > li {
+  position: relative;
+}
+.site-header nav .nav-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #484b52;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.site-header nav .nav-top:hover,
+.nav-item.is-open > .nav-top {
+  color: #15171b;
+  background: rgba(20, 30, 60, 0.05);
+}
+.site-header nav .nav-top[aria-current="page"],
+.site-header nav .nav-top[data-current] {
+  color: var(--blue);
+}
+.site-header nav .nav-top:focus-visible,
+.nav-panel a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.nav-chevron {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  transition: transform 0.25s ease;
+}
+.nav-item.is-open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* dropdown card */
+.nav-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 40;
+  width: 300px;
+  padding: 8px;
+  border: 1px solid #e6e9f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 50px -18px rgba(20, 30, 60, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.22s;
+}
+/* invisible bridge so the pointer can travel from the button to the card */
+.nav-panel::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 12px;
+}
+.nav-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.nav-panel ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header .nav-panel a {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #15171b;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.site-header .nav-panel a:hover {
+  background: #f3f5fa;
+  color: #15171b;
+}
+.nav-panel strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+.site-header .nav-panel a span {
+  margin: 0;
+  color: #5f6673;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+/* phone menu: dropdowns become expandable rows */
+@media (max-width: 800px) {
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .site-header nav .nav-top {
+    width: 100%;
+    justify-content: space-between;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .nav-panel,
+  .nav-panel[data-open="true"] {
+    position: static;
+    width: auto;
+    padding: 0 0 6px 8px;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+  .nav-panel {
+    display: none;
+  }
+  .nav-panel[data-open="true"] {
+    display: block;
+  }
+  .nav-panel::before {
+    display: none;
+  }
+  .site-header .nav-panel a {
+    padding: 10px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel,
+  .nav-chevron {
+    transition: none;
+  }
+}

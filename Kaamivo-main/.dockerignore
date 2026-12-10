@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+.env
+.env.*
+output
+coverage
+.prerender
+*.tsbuildinfo
+**/__tests__
+src/test

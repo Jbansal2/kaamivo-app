@@ -1,0 +1,334 @@
+/* News, Guides, Compare, Plugins and Changelog pages. */
+.ip {
+  width: 880px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 72px 0 110px;
+  color: #15171b;
+}
+.ip-hero {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #eceef2;
+}
+.ip-kicker {
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5f6673;
+}
+.ip-hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.ip-hero > p {
+  margin: 0;
+  max-width: 56ch;
+  color: #5f6673;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.ip-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ip-toc a {
+  padding: 7px 14px;
+  border: 1px solid #e3e5ea;
+  border-radius: 999px;
+  color: #2b2d33;
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.ip-toc a:hover {
+  border-color: #c9cfdb;
+  background: #f6f7f9;
+}
+.ip-section {
+  padding: 48px 0 8px;
+  scroll-margin-top: 100px;
+}
+.ip-section h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.ip-body {
+  display: grid;
+  gap: 16px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: #2b2d33;
+}
+.ip-body p {
+  margin: 0;
+  max-width: 66ch;
+}
+.ip-date {
+  color: #5f6673;
+  font:
+    500 13px "IBM Plex Mono",
+    monospace;
+}
+.ip-download {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.ip-download:hover {
+  background: #2a2a2a;
+}
+.ip-download svg {
+  width: 15px;
+  height: 15px;
+}
+.ip-download:focus-visible,
+.ip-toc a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* getting started steps */
+.ip-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.ip-steps li {
+  position: relative;
+  padding: 16px 18px 16px 58px;
+  border: 1px solid #eceef2;
+  border-radius: 16px;
+  background: #f6f7f9;
+}
+.ip-steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 18px;
+  top: 17px;
+  color: var(--blue);
+  font:
+    500 13px "IBM Plex Mono",
+    monospace;
+}
+
+/* agents and apps lists */
+.ip-agents,
+.ip-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ip-agents li,
+.ip-apps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid #eceef2;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4a4f59;
+}
+.ip-agents b,
+.ip-apps b {
+  display: block;
+  color: #15171b;
+  font-size: 16px;
+}
+.ip-agents small {
+  margin-left: 6px;
+  color: #5f6673;
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+}
+.ip-agent-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.ip-agent-icon .agent-icon {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ip-app-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* comparison tables */
+.ip-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #eceef2;
+  border-radius: 16px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ip-table th,
+.ip-table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #eceef2;
+}
+.ip-table tr:last-child > * {
+  border-bottom: 0;
+}
+.ip-table thead th {
+  background: #f6f7f9;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ip-table thead th:nth-child(2),
+.ip-table tbody td:nth-child(2) {
+  background: #f3f7ff;
+}
+.ip-table tbody th {
+  width: 26%;
+  color: #5f6673;
+  font-weight: 500;
+}
+
+/* changelog */
+.ip-tag {
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e6efff;
+  color: #1f4fc0;
+  font:
+    500 12px "IBM Plex Mono",
+    monospace;
+}
+.ip-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 680px) {
+  .ip {
+    max-width: calc(100% - 32px);
+    padding: 48px 0 80px;
+  }
+  .ip-hero > p {
+    font-size: 16px;
+  }
+  .ip-agents,
+  .ip-apps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ip-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .ip-table th,
+  .ip-table td {
+    min-width: 150px;
+  }
+}
+.ip-body a:not(.ip-download) {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ip-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Meet your agents: full details for each agent */
+.ip-agents-full {
+  margin-top: 16px;
+}
+.ip-agent-body {
+  display: block;
+  min-width: 0;
+}
+.ip-agents .ip-agent-does {
+  display: block;
+  margin: 10px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+.ip-agents .ip-agent-does li {
+  display: list-item;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ip-agent-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.ip-agent-meta em {
+  margin-right: 4px;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 600;
+}
+.ip-agent-ask {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f4f5f8;
+  color: #2b2f36;
+  font-size: 14px;
+  font-style: italic;
+}
