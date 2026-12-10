@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # the desktop app (repo root)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      vitest:
+        patterns:
+          - vitest
+          - "@vitest/*"
+  - package-ecosystem: npm
+    directory: /cloudflare/broker
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

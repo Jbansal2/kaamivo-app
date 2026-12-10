@@ -8,22 +8,22 @@ coverage/
 *.tsbuildinfo
 *.log
 
-# secrets
+# secrets (build-time settings such as the Google sign-in client)
 .env
 .env.*
 !.env.example
 
 # private: the website's landing page is not published
-Kaamivo-main/src/landing/
+apps/website/src/landing/
 
 # local only
+.claude/
 _to_delete/
 icon-backup/
 figma-login/
-.claude/settings.local.json
+*.mp4
 *.png
 !**/public/**/*.png
 !**/resources/**/*.png
 !**/build/**/*.png
-.claude/
-*.mp4
+!docs/assets/**/*.png

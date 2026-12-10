@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in Kaamivo doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open an agent
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Kaamivo version
+      description: Settings → This app
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Which AI was the agent using?
+      options:
+        - Claude (your account)
+        - ChatGPT (your plan)
+        - Gemini (Google account)
+        - Ollama / LM Studio
+        - An API key
+        - Not sure
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or screenshot
+      description: Please remove any keys, emails or personal details first.

@@ -1,0 +1,11 @@
+changelog:
+  exclude:
+    authors:
+      - dependabot
+  categories:
+    - title: New
+      labels: [feature]
+    - title: Fixed
+      labels: [bug]
+    - title: Other changes
+      labels: ["*"]
